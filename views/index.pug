@@ -1,0 +1,32 @@
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/stylesheets/style.css")
+
+  body
+    header.header
+      p The Gamer Hub
+
+    main.main-content
+      h2 Top Games Being Played!
+      hr
+      #game-grid.game-grid
+        if games && games.length
+          each game, index in games
+            .game-card(onclick=`openStreamModal('${game.name}')`)
+              img(src=game.background_image, alt=game.name)
+              h3 ##{index + 1} #{game.name}
+        else
+          p No games.
+
+    footer.footer
+      p &copy; 2025 The Gamer Hub. Parjad Minooei, All rights reserved.
+
+    #modal-overlay.modal-overlay
+      #modal-content.modal-content
+        button#modal-close.modal-close(onclick="closeStreamModal()") &times;
+        #modal-body
+
+    script(src="/javascripts/main.js")
